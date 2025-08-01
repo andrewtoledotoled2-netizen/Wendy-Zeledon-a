@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestro Amor en Preguntas - Wendy Zeledon</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .quiz-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .question {
+            font-size: 1.3em;
+            margin-bottom: 30px;
+            color: #8b5a8c;
+            text-align: center;
+        }
+        
+        .options {
+            display: grid;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .option {
+            background: linear-gradient(135deg, #fff5f5 0%, #ffe8e8 100%);
+            padding: 20px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .option:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 107, 157, 0.3);
+            border-color: #ff6b9d;
+        }
+        
+        .option.selected {
+            background: linear-gradient(45deg, #ff6b9d, #c44569);
+            color: white;
+        }
+        
+        .quiz-progress {
+            background: #f0f0f0;
+            height: 10px;
+            border-radius: 5px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            background: linear-gradient(45deg, #ff6b9d, #c44569);
+            height: 100%;
+            transition: width 0.3s ease;
+        }
+        
+        .quiz-result {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, #fff5f5 0%, #ffe8e8 100%);
+            border-radius: 20px;
+            margin-top: 30px;
+        }
+        
+        .score {
+            font-size: 3em;
+            color: #ff6b9d;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navigation">
+        <a href="index.html">Inicio</a>
+        <a href="amor.html">Mi Amor</a>
+        <a href="apoyo.html">Mi Apoyo</a>
+        <a href="juegos.html">Juegos</a>
+        <a href="recuerdos.html">Recuerdos</a>
+        <a href="futuro.html">Nuestro Futuro</a>
+    </nav>
+
+    <div class="container">
+        <h1 class="page-title">Nuestro Amor en Preguntas</h1>
+        
+        <div class="quiz-container">
+            <div class="quiz-progress">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+            
+            <div id="quiz-content">
+                <div class="question" id="question-text"></div>
+                <div class="options" id="options-container"></div>
+                <button id="next-btn" onclick="nextQuestion()" style="display: none;">Siguiente Pregunta</button>
+            </div>
+            
+            <div id="quiz-result" class="quiz-result hidden">
+                <div class="score" id="final-score"></div>
+                <h2 id="result-title"></h2>
+                <p id="result-message"></p>
+                <button onclick="restartQuiz()">Jugar de Nuevo</button>
+                <button onclick="location.href='juegos.html'">Volver a Juegos</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                question: "¿Cuál es la cualidad que más ama Andrew de Wendy?",
+                options: ["Su sonrisa", "Su inteligencia", "Su bondad", "Todo lo anterior"],
+                correct: 3,
+                message: "¡Correcto! Andrew ama todo de ti, cada detalle te hace perfecta."
+            },
+            {
+                question: "¿Qué promete Andrew estar para Wendy?",
+                options: ["Solo en los buenos momentos", "En estudios y trabajo", "Aunque su mundo se venga abajo", "Solo los fines de semana"],
+                correct: 2,
+                message: "¡Exacto! Andrew estará contigo sin importar qué tan difícil sea la situación."
+            },
+            {
+                question: "Según Andrew, ¿qué es Wendy para él?",
+                options: ["Su novia", "Su apoyo", "Su todo", "Su compañera de vida"],
+                correct: 2,
+                message: "¡Perfecto! Eres su todo: su amor, su inspiración, su futuro."
+            },
+            {
+                question: "¿Cómo describe Andrew el futuro con Wendy?",
+                options: ["Incierto", "El más hermoso de sus sueños", "Complicado", "Normal"],
+                correct: 1,
+                message: "¡Sí! El futuro contigo es el sueño más hermoso que Andrew puede imaginar."
+            },
+            {
+                question: "¿Qué siente Andrew por ser novio de Wendy?",
+                options: ["Nervioso", "Afortunado", "Confundido", "Presionado"],
+                correct: 1,
+                message: "¡Correcto! Andrew se siente el hombre más afortunado del universo por tenerte."
+            },
+            {
+                question: "¿Qué tipo de apoyo promete ser Andrew?",
+                options: ["Ocasional", "Solo académico", "Incondicional", "Solo emocional"],
+                correct: 2,
+                message: "¡Exacto! Su apoyo es incondicional, en todo momento y situación."
+            },
+            {
+                question: "¿Cómo ve Andrew a Wendy en sus estudios?",
+                options: ["Necesita ayuda", "Es brillante", "Es promedio", "Debe esforzarse más"],
+                correct: 1,
+                message: "¡Perfecto! Andrew sabe que eres brillante y capaz de lograr todo."
+            },
+            {
+                question: "¿Qué representa Wendy en la vida de Andrew?",
+                options: ["Una distracción", "Su inspiración diaria", "Una responsabilidad", "Un pasatiempo"],
+                correct: 1,
+                message: "¡Sí! Eres su inspiración diaria, la razón de su felicidad."
+            },
+            {
+                question: "¿Qué quiere construir Andrew con Wendy?",
+                options: ["Una amistad", "Una relación temporal", "Una vida juntos", "Solo recuerdos"],
+                correct: 2,
+                message: "¡Correcto! Andrew quiere construir una vida completa a tu lado."
+            },
+            {
+                question: "¿Cómo describe Andrew su amor por Wendy?",
+                options: ["Temporal", "Condicional", "Tan grande como el universo", "Normal"],
+                correct: 2,
+                message: "¡Perfecto! Su amor por ti es infinito, tan grande como el universo mismo."
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let selectedOption = -1;
+
+        function loadQuestion() {
+            const question = questions[currentQuestion];
+            document.getElementById('question-text').textContent = question.question;
+            
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+            
+            question.options.forEach((option, index) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'option';
+                optionDiv.textContent = option;
+                optionDiv.onclick = () => selectOption(index);
+                optionsContainer.appendChild(optionDiv);
+            });
+            
+            updateProgress();
+            document.getElementById('next-btn').style.display = 'none';
+            selectedOption = -1;
+        }
+
+        function selectOption(index) {
+            const options = document.querySelectorAll('.option');
+            options.forEach(opt => opt.classList.remove('selected'));
+            options[index].classList.add('selected');
+            selectedOption = index;
+            document.getElementById('next-btn').style.display = 'block';
+        }
+
+        function nextQuestion() {
+            if (selectedOption === -1) return;
+            
+            const question = questions[currentQuestion];
+            if (selectedOption === question.correct) {
+                score++;
+            }
+            
+            // Mostrar mensaje de la respuesta
+            alert(question.message);
+            
+            currentQuestion++;
+            
+            if (currentQuestion < questions.length) {
+                loadQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        function updateProgress() {
+            const progress = ((currentQuestion + 1) / questions.length) * 100;
+            document.getElementById('progress-bar').style.width = progress + '%';
+        }
+
+        function showResult() {
+            document.getElementById('quiz-content').classList.add('hidden');
+            document.getElementById('quiz-result').classList.remove('hidden');
+            
+            const percentage = Math.round((score / questions.length) * 100);
+            document.getElementById('final-score').textContent = percentage + '%';
+            
+            let title, message;
+            if (percentage >= 90) {
+                title = "¡Conoces perfectamente nuestro amor!";
+                message = "Wendy, has demostrado que entiendes completamente el amor que Andrew siente por ti. Eres increíble y él se siente afortunado de tenerte.";
+            } else if (percentage >= 70) {
+                title = "¡Muy bien! Conoces nuestro amor";
+                message = "Tienes una excelente comprensión del amor que Andrew siente por ti. Cada día que pasa, ese amor crece más y más.";
+            } else {
+                title = "¡Cada día aprendemos más!";
+                message = "El amor verdadero se construye día a día. Andrew está emocionado de seguir demostrándote lo mucho que significa para él.";
+            }
+            
+            document.getElementById('result-title').textContent = title;
+            document.getElementById('result-message').textContent = message;
+        }
+
+        function restartQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            selectedOption = -1;
+            document.getElementById('quiz-content').classList.remove('hidden');
+            document.getElementById('quiz-result').classList.add('hidden');
+            loadQuestion();
+        }
+
+        // Inicializar el quiz
+        loadQuestion();
+    </script>
+</body>
+</html>
+

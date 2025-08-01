@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Camino del Amor - Wendy Zeledon</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .adventure-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .story-text {
+            font-size: 1.2em;
+            line-height: 1.8;
+            color: #5d4e75;
+            margin-bottom: 30px;
+            text-align: center;
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #fff5f5 0%, #ffe8e8 100%);
+            padding: 30px;
+            border-radius: 15px;
+        }
+        
+        .choices {
+            display: grid;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .choice {
+            background: linear-gradient(135deg, #fff5f5 0%, #ffe8e8 100%);
+            padding: 20px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            text-align: center;
+        }
+        
+        .choice:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 107, 157, 0.3);
+            border-color: #ff6b9d;
+            background: linear-gradient(45deg, #ff6b9d, #c44569);
+            color: white;
+        }
+        
+        .adventure-progress {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #8b5a8c;
+            font-weight: bold;
+        }
+        
+        .final-message {
+            background: linear-gradient(45deg, #4ecdc4, #44a08d);
+            color: white;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            margin: 30px 0;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .restart-section {
+            text-align: center;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navigation">
+        <a href="index.html">Inicio</a>
+        <a href="amor.html">Mi Amor</a>
+        <a href="apoyo.html">Mi Apoyo</a>
+        <a href="juegos.html">Juegos</a>
+        <a href="recuerdos.html">Recuerdos</a>
+        <a href="futuro.html">Nuestro Futuro</a>
+    </nav>
+
+    <div class="container">
+        <h1 class="page-title">El Camino del Amor</h1>
+        
+        <div class="adventure-container">
+            <div class="adventure-progress" id="progress-text">Paso 1 de 5</div>
+            
+            <div class="story-text" id="story-text"></div>
+            
+            <div class="choices" id="choices-container"></div>
+            
+            <div class="restart-section" id="restart-section" style="display: none;">
+                <button onclick="restartAdventure()">Comenzar Nueva Aventura</button>
+                <button onclick="location.href='juegos.html'">Volver a Juegos</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const adventureSteps = [
+            {
+                text: "Wendy, imagina que estás caminando por un hermoso jardín. De repente, ves dos caminos. ¿Cuál eliges?",
+                choices: [
+                    { text: "El camino lleno de rosas rojas", next: 1 },
+                    { text: "El camino iluminado por luciérnagas", next: 2 }
+                ]
+            },
+            {
+                text: "Caminas entre las rosas y encuentras una carta. Al abrirla, lees: 'Eres la rosa más hermosa de mi jardín'. ¿Qué haces?",
+                choices: [
+                    { text: "Sonríes y guardas la carta en tu corazón", next: 3 },
+                    { text: "Buscas más cartas entre las rosas", next: 4 }
+                ]
+            },
+            {
+                text: "Las luciérnagas te guían hasta un lago cristalino donde se refleja la luna. En el agua ves escrito: 'Eres mi luna, mi luz en la oscuridad'. ¿Qué sientes?",
+                choices: [
+                    { text: "Una calidez inmensa en el corazón", next: 3 },
+                    { text: "Ganas de compartir este momento", next: 4 }
+                ]
+            },
+            {
+                text: "Tu corazón se llena de amor y aparece Andrew a tu lado. Te toma de la mano y te dice: 'Gracias por ser mi compañera de vida'. ¿Qué respondes?",
+                choices: [
+                    { text: "'Gracias por amarme como lo haces'", next: 5 },
+                    { text: "'Contigo, cada día es una aventura'", next: 6 }
+                ]
+            },
+            {
+                text: "Descubres más cartas, cada una con un mensaje de amor. La última dice: 'No importa qué aventura vivamos, siempre estaré a tu lado'. ¿Cómo te sientes?",
+                choices: [
+                    { text: "Completamente amada y protegida", next: 5 },
+                    { text: "Emocionada por el futuro juntos", next: 6 }
+                ]
+            },
+            {
+                text: "Andrew sonríe y el jardín se llena de mariposas doradas. 'Eres mi todo', te susurra. 'Mi amor por ti es eterno como estas mariposas que vuelan libres pero siempre regresan a casa. Tú eres mi hogar, Wendy.'",
+                choices: [],
+                final: true,
+                message: "Has completado el camino del amor. Recuerda siempre que eres amada profundamente y que Andrew estará contigo en cada aventura de la vida. ¡Te amo, mi Wendy!"
+            },
+            {
+                text: "Andrew te abraza y juntos miran hacia el horizonte. 'Nuestro futuro será increíble', dice. 'Cada día contigo es una nueva página de nuestra historia de amor. Gracias por elegirme para escribir esta historia juntos.'",
+                choices: [],
+                final: true,
+                message: "Has elegido el camino de la aventura compartida. Tu amor con Andrew crecerá cada día, construyendo recuerdos hermosos y un futuro lleno de felicidad. ¡Eres increíble, mi amor!"
+            }
+        ];
+
+        let currentStep = 0;
+
+        function loadStep(stepIndex) {
+            const step = adventureSteps[stepIndex];
+            
+            document.getElementById('progress-text').textContent = `Paso ${stepIndex + 1} de ${adventureSteps.length}`;
+            document.getElementById('story-text').textContent = step.text;
+            
+            const choicesContainer = document.getElementById('choices-container');
+            choicesContainer.innerHTML = '';
+            
+            if (step.final) {
+                // Es el final de la aventura
+                setTimeout(() => {
+                    showFinalMessage(step.message);
+                }, 2000);
+            } else {
+                // Mostrar opciones
+                step.choices.forEach(choice => {
+                    const choiceDiv = document.createElement('div');
+                    choiceDiv.className = 'choice';
+                    choiceDiv.textContent = choice.text;
+                    choiceDiv.onclick = () => makeChoice(choice.next);
+                    choicesContainer.appendChild(choiceDiv);
+                });
+            }
+        }
+
+        function makeChoice(nextStep) {
+            currentStep = nextStep;
+            loadStep(currentStep);
+        }
+
+        function showFinalMessage(message) {
+            const choicesContainer = document.getElementById('choices-container');
+            choicesContainer.innerHTML = `
+                <div class="final-message">
+                    <h2>¡Felicidades!</h2>
+                    <p>${message}</p>
+                </div>
+            `;
+            
+            document.getElementById('restart-section').style.display = 'block';
+        }
+
+        function restartAdventure() {
+            currentStep = 0;
+            document.getElementById('restart-section').style.display = 'none';
+            loadStep(currentStep);
+        }
+
+        // Inicializar la aventura
+        loadStep(currentStep);
+    </script>
+</body>
+</html>
+

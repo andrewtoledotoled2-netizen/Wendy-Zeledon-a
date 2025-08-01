@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juegos del Amor - Wendy Zeledon</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navigation">
+        <a href="index.html">Inicio</a>
+        <a href="amor.html">Mi Amor</a>
+        <a href="apoyo.html">Mi Apoyo</a>
+        <a href="juegos.html" class="active">Juegos</a>
+        <a href="recuerdos.html">Recuerdos</a>
+        <a href="futuro.html">Nuestro Futuro</a>
+    </nav>
+
+    <div class="container">
+        <h1 class="page-title">Juegos del Amor</h1>
+        
+        <div class="game-section">
+            <h2>Nuestro Amor en Preguntas</h2>
+            <p>¿Qué tanto sabes de nuestra historia? ¡Demuéstralo!</p>
+            <button onclick="location.href='juego-preguntas.html'">Jugar</button>
+        </div>
+
+        <div class="game-section">
+            <h2>Generador de Amor</h2>
+            <p>Haz clic para generar una frase romántica aleatoria.</p>
+            <button id="generate-love-phrase">Generar Frase</button>
+            <p id="love-phrase-display" class="phrase-display"></p>
+        </div>
+
+        <div class="game-section">
+            <h2>Memoria del Corazón</h2>
+            <p>Encuentra los pares y descubre momentos especiales.</p>
+            <button onclick="location.href='juego-memoria.html'">Jugar</button>
+        </div>
+
+        <div class="game-section">
+            <h2>El Camino del Amor</h2>
+            <p>Una pequeña aventura donde cada decisión te lleva a un mensaje de amor.</p>
+            <button onclick="location.href='juego-aventura.html'">Jugar</button>
+        </div>
+
+        <div class="next-page">
+            <button onclick="location.href=\'recuerdos.html\'">Nuestros Recuerdos →</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
